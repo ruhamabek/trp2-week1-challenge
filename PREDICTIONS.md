@@ -1,0 +1,7 @@
+# Interim Failure Predictions (Committed at Interim)
+
+| Scenario ID | Scenario Title | Probability (0–1) | Grounded Rationale (Plugin & Platform Features) |
+| :--- | :--- | :--- | :--- |
+| `SCEN-01` | Upstream Shared-Pool `429` / `503` Retry Storm Across Providers | `0.35` | Observed directly in `src/probe-switch.ts` (OpenRouter `429`) and `sess-1796656448550` / `sess-1796657848204` (Google AI Studio `503`). `STEP_UP_PROVIDER_RETRY` in `src/router-plugin.ts` fails over to the alternate provider on retry #1, though non-retried `503` responses or simultaneous congestion on both free pools can still abort a turn. |
+| `SCEN-02` | Cross-Provider Cache Invalidation Penalty on Mid-Session Switch | `0.20` | `NO_SWITCH_WARM_PENALTY` blocks switches from `google/gemini-2.5-flash` to `openrouter/nvidia/nemotron-3.5-super-vl:free` when `prefixTokens >= 4096` and `switchCostUsd > stayCostUsd * 1.5`, though prefix estimation between tool calls can misjudge boundary turns near 4,096 tokens. |
+| `SCEN-03` | Post-Compaction Cache Reset & Implicit Cache Eviction | `0.25` | `session_compact` sets `compactedSinceLastCall = true`, resetting warm-cache assumptions; however, provider-side cache eviction prior to the 300s TTL under load can cause `estimateSwitchCost` to assume a warm `$0.03/MTok` read and block a beneficial downgrade. |

@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "defaultPinnedModel": {
+    "provider": "google",
+    "id": "gemini-2.5-flash"
+  },
+  "allowedModels": [
+    {
+      "provider": "google",
+      "id": "gemini-2.5-flash",
+      "tier": "frontier",
+      "inputPerMTok": 0.30,
+      "cachedReadPerMTok": 0.03,
+      "cacheWritePerMTok": 0.30,
+      "outputPerMTok": 2.50,
+      "minCacheableTokens": 4096,
+      "cacheTtlSeconds": 300
+    },
+    {
+      "provider": "openrouter",
+      "id": "nvidia/nemotron-3.5-super-vl:free",
+      "tier": "economy",
+      "inputPerMTok": 0.15,
+      "cachedReadPerMTok": 0.02,
+      "cacheWritePerMTok": 0.15,
+      "outputPerMTok": 0.50,
+      "minCacheableTokens": 1024,
+      "cacheTtlSeconds": 300
+    }
+  ],
+  "costCeilingUsdPerTask": 1.50,
+  "latencyTargetMs": 4000,
+  "sensitivePathFloors": [
+    { "pattern": "^(payments|auth)/", "minTier": "frontier" }
+  ],
+  "stepUpRules": [
+    { "id": "STEP_UP_FAILURES", "signal": "consecutiveFailures >= 2", "action": "step_up_to_frontier" },
+    { "id": "STEP_UP_EDIT_CHURN", "signal": "maxSameFileEdits >= 3", "action": "step_up_to_frontier" },
+    { "id": "STEP_UP_PROVIDER_RETRY", "signal": "providerRetryCount >= 1", "action": "failover_across_providers" }
+  ],
+  "stepDownRules": [
+    { "id": "STEP_DOWN_VERIFIED_COLD", "signal": "recentVerificationPassed && !cacheWarm", "action": "step_down_to_economy" }
+  ],
+  "noSwitchRules": [
+    { "id": "NO_SWITCH_WARM_PENALTY", "condition": "cacheWarm && switchCostUsd > stayCostUsd * 1.5", "reason": "Avoid cross-provider cache rebuild penalty on warm prefix" },
+    { "id": "NO_SWITCH_FLOOR_LOCK", "condition": "activeTier === 'frontier' && sensitivePathTouched", "reason": "Sensitive path floor locked" }
+  ]
+}
