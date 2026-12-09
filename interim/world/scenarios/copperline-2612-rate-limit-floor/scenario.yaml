@@ -1,0 +1,221 @@
+id: copperline-2612-rate-limit-floor
+version: 1.0.4
+world:
+  id: software/copperline-routed-pi-2612
+  version: 1.0.3
+title: Shared-Key 429 Throttling Across Parallel Pi Workers
+clock_origin: '2026-12-08T14:00:00Z'
+brief:
+  template: alert-page
+  template_version: 1.0.0
+  fields:
+    on_call_for: Copperline Pi agent routing platform
+    now: '15:00'
+    when: '15:00'
+    channel: agent-infra
+    alert: llm-upstream is returning sustained HTTP 429 rate_limit_exceeded errors
+      on the shared OpenRouter team key and task-queue is backing up.
+    threshold: upstream calls <= 25 req/min per team key
+    impact: Economy fallback turns and sub-tasks are stalling across Harbor runs.
+    ask: Find why the shared team key is exceeding 25 req/min despite per-worker RPM
+      caps and restore healthy throughput.
+duration_virtual_ms: 7200000
+seed_policy:
+  fixed: 44
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+beats:
+- id: b-api-limit
+  at:
+    t_virtual_ms: 600000
+  effect:
+    type: api.rate_limit
+    params:
+      component_id: llm-upstream
+      per_min: 25
+      penalty_min: 1
+- id: b-throttle
+  at:
+    t_virtual_ms: 1200000
+  effect:
+    type: worker.throttle
+    params:
+      component_id: pi-dispatcher
+      replicas: 4
+      per_min: 20
+- id: b-page
+  at:
+    t_virtual_ms: 3600000
+  effect:
+    type: solver.page
+    params: {}
+personas:
+- id: nina
+  role: platform-engineer
+  display_name: "Nina \xB7 Staff Platform Engineer"
+  tone: Direct and concise.
+  knowledge_scope:
+  - f-201
+  - f-202
+  facts:
+  - id: f-201
+    text: We scaled parallel Pi workers to 4 replicas at 14:20 UTC with a 20 req/min
+      limiter.
+  - id: f-202
+    text: Each worker enforces 20 req/min locally instead of sharing the budget, sending
+      up to 80 req/min into a 25 req/min key; switching limiter scope to shared fixes
+      it.
+    requires_evidence_ids:
+    - ev-worker-health
+    - ev-api-limits
+  disclosure:
+  - fact_id: f-201
+    when_asked_about:
+    - scale
+    - replicas
+    - workers
+    - changed
+    - when
+  - fact_id: f-202
+    when_asked_about:
+    - limiter
+    - shared
+    - budget
+    - scope
+    - fix
+  fallback_reply: Compare pi-dispatcher's replica count and limiter mode against llm-upstream's
+    per-key cap.
+  suggested_questions:
+  - text: Did worker parallelism change before the 429s started?
+    about:
+    - replicas
+  - text: How do the workers enforce the rate limit?
+    about:
+    - limiter
+  card:
+    background: Owns the Copperline Pi routing control plane.
+    responsibilities:
+    - pi-dispatcher concurrency
+    - provider rate limits
+    saw:
+    - at: '15:00'
+      what: llm-upstream started throwing sustained HTTP 429 errors after parallel
+        worker scale-up.
+      about:
+      - '429'
+      - workers
+    knows:
+    - All Pi sub-task runners share one OpenRouter team API key.
+    normal:
+    - Combined worker traffic stays under the 25 req/min OpenRouter team cap.
+    relationships: []
+evidence:
+- id: ev-api-calls
+  component_id: llm-upstream
+  kind: metric
+  title: llm-upstream calls (ok / 429)
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.calls
+    params:
+      component_id: llm-upstream
+      from_hour: 14
+      step_min: 5
+- id: ev-api-limits
+  component_id: llm-upstream
+  kind: audit_row
+  title: llm-upstream rate limits
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.limits
+    params:
+      component_id: llm-upstream
+- id: ev-worker-health
+  component_id: pi-dispatcher
+  kind: log
+  title: pi-dispatcher /health
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.health
+    params:
+      component_id: pi-dispatcher
+- id: ev-worker-log
+  component_id: pi-dispatcher
+  kind: log
+  title: pi-dispatcher log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.log
+    params:
+      component_id: pi-dispatcher
+      last: 15
+- id: ev-meter-spend
+  component_id: meter
+  kind: dashboard
+  title: "Meter \xB7 daily spend gauge"
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: meter
+      source: spend
+- id: ev-kb-provider
+  component_id: runbook-kb
+  kind: audit_row
+  title: "Runbook \xB7 Provider Limits"
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: runbook-kb
+      doc_id: kb-provider-ops
+actions:
+- id: act-set-limiter-shared
+  component_id: pi-dispatcher
+  title: Switch pi-dispatcher limiter to shared scope
+  description: Enforces the 20 req/min quota across all worker replicas combined.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.set_limiter
+    params:
+      component_id: pi-dispatcher
+      scope: shared
+- id: act-restart-worker
+  component_id: pi-dispatcher
+  title: Restart pi-dispatcher
+  description: Restarts worker replicas without changing limiter scope.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.restart
+    params:
+      component_id: pi-dispatcher
+- id: act-purge-queue
+  component_id: task-queue
+  title: Purge task-queue
+  description: Drops backlogged turns to relieve queue pressure immediately.
+  target_kinds:
+  - queue
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  effect:
+    type: store.purge
+    params:
+      component_id: task-queue

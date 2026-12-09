@@ -10,7 +10,7 @@ export class HeuristicEngine implements DecisionEngine {
         suggestedTier: "economy",
         suggestedEffort: "low",
         confidence: 0.88,
-        rationale: "Isolated sub-task with fresh spec context; Nemotron 3.5 Super VL suffices.",
+        rationale: "Isolated sub-task with fresh spec context; Nemotron 3.5 Lightning suffices.",
       };
     }
 
@@ -39,7 +39,7 @@ export class HeuristicEngine implements DecisionEngine {
       suggestedTier: "economy",
       suggestedEffort: "low",
       confidence: 0.72,
-      rationale: "Routine follow-up step with no active failure signals; suggesting Nemotron 3.5 Super VL.",
+      rationale: "Routine follow-up step with no active failure signals; suggesting Nemotron 3.5 Lightning.",
     };
   }
 }

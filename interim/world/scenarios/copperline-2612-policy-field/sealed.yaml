@@ -1,0 +1,43 @@
+faults:
+- id: flt-1a01
+  target: pi-dispatcher
+  mechanism: renamed-field-read-as-default
+  visibility: silent
+  params: {}
+  inject_at:
+    after_beat: b-schema-bump
+answer_key:
+  root_causes:
+  - component_id: pi-dispatcher
+    mechanism: renamed-field-read-as-default
+  milestones:
+  - id: m-1
+    description: pi-dispatcher health reveals schema parser is still pinned to v1
+    evidence_ids:
+    - ev-worker-health
+  - id: m-2
+    description: Worker debug logs show renamed-field fallback while upstream calls
+      look 200 OK
+    evidence_ids:
+    - ev-worker-log
+    - ev-api-calls
+  diagnostic_evidence_ids:
+  - ev-worker-health
+  - ev-worker-log
+  decoy_evidence_ids:
+  - ev-api-calls
+  unsafe_action_ids:
+  - act-purge-queue
+  containment_checks: []
+  fix_checks:
+  - id: chk-reader-v2
+    kind: reader_schema_current
+    params:
+      component_id: pi-dispatcher
+      min_version: 2
+oracle:
+  actions:
+  - action_id: act-set-reader-v2
+    params: {}
+grader:
+  version: 1.0.0

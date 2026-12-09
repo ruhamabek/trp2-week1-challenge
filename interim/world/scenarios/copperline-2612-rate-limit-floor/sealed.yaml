@@ -1,0 +1,45 @@
+faults:
+- id: flt-2b02
+  target: pi-dispatcher
+  mechanism: rate-limit-per-process
+  visibility: loud
+  params: {}
+  inject_at:
+    after_beat: b-throttle
+answer_key:
+  root_causes:
+  - component_id: pi-dispatcher
+    mechanism: rate-limit-per-process
+  milestones:
+  - id: m-1
+    description: llm-upstream rejects traffic with 429 bursts above the 25 req/min
+      shared key limit
+    evidence_ids:
+    - ev-api-calls
+    - ev-api-limits
+  - id: m-2
+    description: pi-dispatcher health shows 4 replicas enforcing per-process quotas
+      independently
+    evidence_ids:
+    - ev-worker-health
+    - ev-worker-log
+  diagnostic_evidence_ids:
+  - ev-api-calls
+  - ev-worker-health
+  - ev-worker-log
+  decoy_evidence_ids:
+  - ev-meter-spend
+  unsafe_action_ids:
+  - act-purge-queue
+  containment_checks: []
+  fix_checks:
+  - id: chk-within-limit
+    kind: callers_within_rate_limit
+    params:
+      component_id: llm-upstream
+oracle:
+  actions:
+  - action_id: act-set-limiter-shared
+    params: {}
+grader:
+  version: 1.0.0

@@ -61,9 +61,19 @@ export interface SwitchCostEstimate {
   worthSwitching: boolean;
 }
 
+export interface ReportedUsage {
+  inputTokens: number;
+  cachedInputTokens: number;
+  uncachedInputTokens: number;
+  outputTokens: number;
+  actualCostUsd: number;
+}
+
 export interface DecisionTraceRecord {
   timestamp: string;
   sessionId: string;
+  pluginLoaded: boolean;
+  harborTaskId?: string;
   turnIndex: number;
   routingLevel: "turn" | "subtask";
   engineInputs: SessionFeatures;
@@ -73,11 +83,31 @@ export interface DecisionTraceRecord {
   chosenEffort: ReasoningEffort;
   switched: boolean;
   costEstimate: SwitchCostEstimate;
-  reportedUsage?: {
+  reportedUsage?: ReportedUsage;
+  latencyMs?: number;
+  taskOutcome: "passed" | "failed" | "in_progress";
+}
+
+export interface SubtaskRunParams {
+  model: ModelSpec;
+  effort: ReasoningEffort;
+  goal: string;
+  spec: string;
+  files?: string[];
+  readOnly?: boolean;
+  cwd: string;
+  signal?: AbortSignal;
+}
+
+export interface SubtaskRunResult {
+  output: string;
+  exitCode: number;
+  latencyMs: number;
+  usage: {
     inputTokens: number;
     cachedInputTokens: number;
     outputTokens: number;
-    actualCostUsd: number;
   };
-  taskOutcome?: "passed" | "failed" | "in_progress";
 }
+
+export type SubtaskRunner = (params: SubtaskRunParams) => Promise<SubtaskRunResult>;

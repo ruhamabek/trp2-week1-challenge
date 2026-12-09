@@ -1,0 +1,197 @@
+id: software/copperline-routed-pi-2612
+version: 1.0.3
+domain: software
+title: Copperline Pi Agent Routing Platform
+context:
+  company: Copperline
+  domain: AI coding platform with cost-aware Pi model routing
+  stack: Pi sub-task runners (agent-infra), model-router plugin (agent-infra), CI
+    release pipeline (devops), multi-tier LLM providers A/B (llm-providers), policy
+    service (agent-infra), dispatch queue & worker (agent-infra), and FinOps telemetry/dashboard
+    (finops)
+  team: Agent Infrastructure, DevOps CI, LLM Providers, and FinOps
+  slo: Zero cross-provider tool-signature 400 rejections, zero unintended shared-key
+    429 bursts, 100% Frontier floor compliance on payments/ and auth/, and accurate
+    cached-token cost telemetry
+components:
+- id: runners
+  use: software/task-runner@1.0.0
+  title: Pi Sub-Task Runners (agent-infra)
+  props:
+    processes: 4
+    tasks_per_min: 6
+    floor_share_bp: 3000
+    cached_share_bp: 7000
+    input_tokens: 6000
+    output_tokens: 500
+    retry_copies: 0
+- id: router
+  use: software/model-router@1.0.0
+  title: Pi Model Router Plugin (agent-infra)
+  props:
+    api_key: copperline-team-key
+    processes: 4
+    plan_rpm: 25
+    budget_scope: shared
+    default_tier: 1
+    floor_tier: 3
+    floor_paths:
+    - payments
+    - auth
+    fallback_respects_floor: true
+    max_fallbacks: 1
+    policy_field: floor
+    economy_model: openrouter/nvidia/nemotron-3.5-lightning:free
+    standard_model: google/gemini-2.5-flash
+    premium_model: google/gemini-2.5-flash
+- id: provider
+  use: software/llm-provider@1.0.0
+  title: Hosted LLM Provider Pool (llm-providers)
+  props:
+    api_version: v1
+    rpm_per_key: 25
+    tpm_per_key: 400000
+    economy_model: openrouter/nvidia/nemotron-3.5-lightning:free
+    standard_model: google/gemini-2.5-flash
+    premium_model: google/gemini-2.5-flash
+    economy_price: 5
+    standard_price: 30
+    premium_price: 30
+    cached_price_bp: 1000
+    output_price_multiple: 8
+- id: meter
+  use: software/usage-meter@1.0.0
+  title: FinOps Token & Spend Meter (finops)
+  props:
+    cached_field: cached_tokens
+    daily_budget_minor: 5000
+    cached_price_bp: 1000
+    output_price_multiple: 8
+- id: ci-pipeline
+  use: software/deploy-controller@1.0.0
+  title: CI & Plugin Release Controller (devops)
+  props:
+    auto_rollback: false
+    replicas: 4
+    requests_per_min: 24
+    spare_capacity: 2
+- id: ci-runner
+  use: builtin/service@1
+  title: GitHub Actions CI & Harbor Runner
+  props:
+    team: devops
+- id: policy-service
+  use: builtin/service@1
+  title: Routing Policy Config Service
+  props:
+    team: agent-infra
+- id: task-queue
+  use: builtin/queue@1
+  title: Agent Turn Dispatch Queue
+  props:
+    rate_per_min: 8
+    first_id: 1000
+    max_attempts: 3
+    retry_after_min: 1
+    backoff: linear
+    team: agent-infra
+- id: task-dlq
+  use: builtin/queue@1
+  title: Agent Dead-Letter Queue
+  props:
+    rate_per_min: 0
+    first_id: 90000
+    team: agent-infra
+- id: pi-dispatcher
+  use: builtin/worker@1
+  title: Pi Router Dispatcher Worker
+  props:
+    source: task-queue
+    target: llm-upstream
+    batch_per_min: 100
+    team: agent-infra
+- id: llm-upstream
+  use: builtin/external_api@1
+  title: Upstream Model Gateway (Google & OpenRouter)
+  props:
+    key_version: 1
+    team: llm-providers
+- id: telemetry-log
+  use: builtin/message_log@1
+  title: Routing Trace Stream (JSONL)
+  props:
+    partitions: 2
+    rate_per_min: 5
+    retention_hours: 24
+    team: finops
+- id: telemetry-sink
+  use: builtin/object_store@1
+  title: Routing Trace Object Store
+  props:
+    role: sink
+    source: telemetry-log
+    files: hourly_parquet
+    team: finops
+- id: telemetry-table
+  use: builtin/table@1
+  title: Hourly Routed Usage Table
+  props:
+    source: telemetry-sink
+    partitioned_by: hour
+    team: finops
+- id: telemetry-dashboard
+  use: builtin/dashboard@1
+  title: FinOps Routing & Spend Dashboard
+  props:
+    source: telemetry-table
+    metric: routed_tasks
+    ratio_bp: 10000
+    team: finops
+- id: runbook-kb
+  use: builtin/knowledge_base@1
+  title: Copperline Platform Runbooks
+  props:
+    team: agent-infra
+    docs:
+    - id: kb-routing-policy
+      title: Copperline Pi Routing Architecture, Owners & Pricing
+      lines:
+      - 'Ownership: agent-infra owns runners, router, policy-service, task-queue,
+        and pi-dispatcher; devops owns ci-pipeline and ci-runner; llm-providers owns
+        provider and llm-upstream; finops owns meter and telemetry-*.'
+      - 'Prompt Caching Prices A (Google AI Studio google/gemini-2.5-flash): $0.30/MTok
+        input, $0.03/MTok cache read (min 4096 tokens, 300s TTL), $2.50/MTok output.'
+      - 'Prompt Caching Prices B (OpenRouter nvidia/nemotron-3.5-lightning:free):
+        $0.05/MTok uncached input, $0.01/MTok cached read (300s TTL), $0.16/MTok output.'
+      - policy.json sets sensitivePathTouched floor on payments/ and auth/, plus /route
+        and /route-off commands.
+    - id: kb-provider-ops
+      title: Provider Limits & Tool-Call Compatibility
+      lines:
+      - OpenRouter free-tier team API keys share a strict per-key RPM pool across
+        all concurrent worker processes.
+      - Google Gemini requires a valid thought_signature on assistant toolCall history
+        blocks; unsigned OpenRouter toolCall turns cannot be replayed back onto Gemini.
+      - pi-dispatcher logs per-turn schema mismatches, 429 limit responses, and upstream
+        4xx/5xx payloads.
+connectors:
+- id: c-tasks
+  from: runners.tasks_out
+  to: router.tasks_in
+  kind: query
+- id: c-results
+  from: router.results_out
+  to: runners.results_in
+  kind: query
+- id: c-req
+  from: router.requests_out
+  to: provider.requests_in
+  kind: query
+- id: c-resp
+  from: provider.responses_out
+  to: router.responses_in
+  kind: query
+- id: c-usage
+  from: provider.usage_out
+  to: meter.usage_in
+  kind: stream

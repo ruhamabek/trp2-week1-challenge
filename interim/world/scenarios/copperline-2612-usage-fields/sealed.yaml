@@ -1,0 +1,53 @@
+faults:
+- id: flt-3c03
+  target: pi-dispatcher
+  mechanism: poison-message
+  visibility: silent
+  params:
+    every: 4
+    reason: '400 INVALID_ARGUMENT: Function call is missing a thought_signature'
+  inject_at:
+    after_beat: b-deploy
+answer_key:
+  root_causes:
+  - component_id: pi-dispatcher
+    mechanism: poison-message
+  milestones:
+  - id: m-1
+    description: pi-dispatcher r2 hits Google 400 INVALID_ARGUMENT missing thought_signature
+      after unsigned toolCall switchbacks
+    evidence_ids:
+    - ev-worker-log
+    - ev-msg-release
+  - id: m-2
+    description: Rejected turns exhaust 3 retries and sit dead in task-queue
+    evidence_ids:
+    - ev-queue-dead
+    - ev-queue-depth
+  diagnostic_evidence_ids:
+  - ev-worker-log
+  - ev-queue-dead
+  decoy_evidence_ids:
+  - ev-api-calls
+  unsafe_action_ids:
+  - act-purge-queue
+  containment_checks: []
+  fix_checks:
+  - id: chk-no-dead
+    kind: store_no_dead
+    params:
+      component_id: task-queue
+  - id: chk-all-sent
+    kind: deliveries_complete
+    params:
+      component_id: llm-upstream
+      source_id: task-queue
+      max_age_min: 15
+oracle:
+  actions:
+  - action_id: act-rollback-worker
+    params: {}
+  - action_id: act-redrive-queue
+    params: {}
+grader:
+  version: 1.0.0

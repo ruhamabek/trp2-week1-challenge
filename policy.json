@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "defaultPinnedModel": {
     "provider": "google",
     "id": "gemini-2.5-flash"
@@ -18,12 +18,12 @@
     },
     {
       "provider": "openrouter",
-      "id": "nvidia/nemotron-3.5-super-vl:free",
+      "id": "nvidia/nemotron-3.5-lightning:free",
       "tier": "economy",
-      "inputPerMTok": 0.15,
-      "cachedReadPerMTok": 0.02,
-      "cacheWritePerMTok": 0.15,
-      "outputPerMTok": 0.50,
+      "inputPerMTok": 0.05,
+      "cachedReadPerMTok": 0.01,
+      "cacheWritePerMTok": 0.05,
+      "outputPerMTok": 0.16,
       "minCacheableTokens": 1024,
       "cacheTtlSeconds": 300
     }
@@ -31,18 +31,22 @@
   "costCeilingUsdPerTask": 1.50,
   "latencyTargetMs": 4000,
   "sensitivePathFloors": [
-    { "pattern": "^(payments|auth)/", "minTier": "frontier" }
+    { "pattern": "(?:^|[\\s\"'`=(/])(payments|auth)/", "minTier": "frontier" }
   ],
   "stepUpRules": [
-    { "id": "STEP_UP_FAILURES", "signal": "consecutiveFailures >= 2", "action": "step_up_to_frontier" },
-    { "id": "STEP_UP_EDIT_CHURN", "signal": "maxSameFileEdits >= 3", "action": "step_up_to_frontier" },
-    { "id": "STEP_UP_PROVIDER_RETRY", "signal": "providerRetryCount >= 1", "action": "failover_across_providers" }
+    { "id": "STEP_UP_FAILURES", "signal": "consecutiveFailures >= 2", "action": "step_up_to_frontier_high" },
+    { "id": "STEP_UP_EDIT_CHURN", "signal": "maxSameFileEdits >= 3", "action": "step_up_to_frontier_high" },
+    { "id": "STEP_UP_PROVIDER_RETRY", "signal": "providerRetryCount >= 1 && !sensitivePathTouched", "action": "failover_across_providers" }
   ],
   "stepDownRules": [
-    { "id": "STEP_DOWN_VERIFIED_COLD", "signal": "recentVerificationPassed && !cacheWarm", "action": "step_down_to_economy" }
+    { "id": "STEP_DOWN_VERIFIED_COLD", "signal": "recentVerificationPassed && !cacheWarm && activeTier === 'frontier' && !sensitivePathTouched", "action": "step_down_to_economy" },
+    { "id": "COST_CEILING_CAP", "signal": "cumulativeCostUsd >= costCeilingUsdPerTask && !sensitivePathTouched", "action": "step_down_to_economy" }
   ],
   "noSwitchRules": [
     { "id": "NO_SWITCH_WARM_PENALTY", "condition": "cacheWarm && switchCostUsd > stayCostUsd * 1.5", "reason": "Avoid cross-provider cache rebuild penalty on warm prefix" },
-    { "id": "NO_SWITCH_FLOOR_LOCK", "condition": "activeTier === 'frontier' && sensitivePathTouched", "reason": "Sensitive path floor locked" }
+    { "id": "NO_SWITCH_FLOOR_LOCK", "condition": "activeTier === 'frontier' && sensitivePathTouched", "reason": "Sensitive path floor locked to Frontier" },
+    { "id": "SENSITIVE_PATH_FLOOR", "condition": "sensitivePathTouched", "reason": "Sensitive path touched; enforce minimum Frontier tier" },
+    { "id": "NO_SWITCH_THOUGHT_SIG_GUARD", "condition": "activeProvider !== 'google' && blockGoogleSwitchback", "reason": "Cannot switch back to Google Gemini after unsigned non-Google toolCall in history (Google requires thought_signature)" },
+    { "id": "ROUTING_DISABLED_PINNED", "condition": "!routingEnabled", "reason": "Engineer disabled dynamic routing via /route-off" }
   ]
 }

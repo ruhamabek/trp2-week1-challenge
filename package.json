@@ -1,17 +1,26 @@
 {
   "name": "trp2-week1-challenge",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "1.0.1",
+  "description": "Copperline Routed Harness: Pi routing plugin, dual decision engines, and switch-cost policy",
+  "main": "dist/router-plugin.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc && node --test tests/router.test.mjs"
   },
-  "keywords": [],
+  "keywords": [
+    "pi-package"
+  ],
+  "pi": {
+    "extensions": [
+      "./src/router-plugin.ts"
+    ]
+  },
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "^1.8.0",
+    "@earendil-works/pi-coding-agent": "1.8.0",
     "@types/node": "^26.6.11",
     "typescript": "^7.0.2"
   }

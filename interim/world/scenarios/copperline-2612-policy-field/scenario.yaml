@@ -1,0 +1,217 @@
+id: copperline-2612-policy-field
+version: 1.0.3
+world:
+  id: software/copperline-routed-pi-2612
+  version: 1.0.3
+title: Silent Tier-1 Downgrade from Stale Policy Schema Reader
+clock_origin: '2026-12-08T09:00:00Z'
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: Copperline Pi agent routing platform
+    now: '10:00'
+    reporter: nina
+    channel: agent-infra
+    when: '10:00'
+    saw: Tasks touching payments/ and auth/ stopped matching the Frontier policy floor
+      even though upstream calls return 200 OK.
+    impact: Sensitive coding turns are being routed to the Economy model while error
+      graphs look completely clean.
+    ask: Find out why pi-dispatcher is missing the policy floor attribute and restore
+      v2 policy compliance.
+duration_virtual_ms: 7200000
+seed_policy:
+  fixed: 42
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+beats:
+- id: b-schema-bump
+  at:
+    t_virtual_ms: 1800000
+  effect:
+    type: worker.schema
+    params:
+      component_id: pi-dispatcher
+      writer_id: policy-service
+      subject: routing-policy
+      field: floor
+      renamed_to: min_tier
+      value: '3'
+      default: '0'
+      every: 3
+      version: 2
+- id: b-page
+  at:
+    t_virtual_ms: 3600000
+  effect:
+    type: solver.page
+    params: {}
+personas:
+- id: nina
+  role: platform-engineer
+  display_name: "Nina \xB7 Staff Platform Engineer"
+  tone: Direct and concise.
+  knowledge_scope:
+  - f-101
+  - f-102
+  facts:
+  - id: f-101
+    text: policy-service published schema version 2 at 09:30 UTC during the config
+      cleanup.
+  - id: f-102
+    text: pi-dispatcher parses the updated routing floor contract once its reader
+      is bumped to v2.
+    requires_evidence_ids:
+    - ev-worker-health
+  disclosure:
+  - fact_id: f-101
+    when_asked_about:
+    - policy
+    - schema
+    - upstream
+    - when
+    - version
+    - bumped
+  - fact_id: f-102
+    when_asked_about:
+    - reader
+    - fix
+    - dispatcher
+    - v2
+  fallback_reply: Check pi-dispatcher health and logs before touching queues.
+  suggested_questions:
+  - text: Did policy-service change its schema recently?
+    about:
+    - schema
+  - text: How do we point pi-dispatcher at the newer schema?
+    about:
+    - reader
+  card:
+    background: Owns the Copperline Pi routing control plane.
+    responsibilities:
+    - pi-dispatcher configuration
+    - policy schema compatibility
+    saw:
+    - at: '10:00'
+      what: Tasks touching payments/ and auth/ stopped matching the Frontier policy
+        floor even though upstream calls return 200 OK.
+      about:
+      - payments
+      - routing
+    knows:
+    - Healthy workers track the latest active policy schema version.
+    normal:
+    - Requests parse all routing attributes cleanly without dropping back to defaults.
+    relationships: []
+evidence:
+- id: ev-worker-health
+  component_id: pi-dispatcher
+  kind: log
+  title: pi-dispatcher /health
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.health
+    params:
+      component_id: pi-dispatcher
+- id: ev-worker-log
+  component_id: pi-dispatcher
+  kind: log
+  title: pi-dispatcher log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.log
+    params:
+      component_id: pi-dispatcher
+      last: 15
+- id: ev-api-calls
+  component_id: llm-upstream
+  kind: metric
+  title: llm-upstream calls
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.calls
+    params:
+      component_id: llm-upstream
+      from_hour: 9
+      step_min: 10
+- id: ev-router-routing
+  component_id: router
+  kind: dashboard
+  title: "Router \xB7 routing dashboard"
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: router
+      source: routing
+- id: ev-ci-rollout
+  component_id: ci-pipeline
+  kind: dashboard
+  title: "CI \xB7 rollout status"
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: ci-pipeline
+      source: rollout
+- id: ev-kb-routing
+  component_id: runbook-kb
+  kind: audit_row
+  title: "Runbook \xB7 Pi Routing Architecture"
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: runbook-kb
+      doc_id: kb-routing-policy
+actions:
+- id: act-set-reader-v2
+  component_id: pi-dispatcher
+  title: Set pi-dispatcher reader to v2
+  description: Switches pi-dispatcher's policy schema parser to version 2.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.set_reader
+    params:
+      component_id: pi-dispatcher
+      version: 2
+- id: act-restart-worker
+  component_id: pi-dispatcher
+  title: Restart pi-dispatcher
+  description: Restarts dispatcher workers without changing schema configuration.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.restart
+    params:
+      component_id: pi-dispatcher
+- id: act-purge-queue
+  component_id: task-queue
+  title: Purge task-queue
+  description: Clears all queued tasks so new turns re-read fresh defaults.
+  target_kinds:
+  - queue
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  effect:
+    type: store.purge
+    params:
+      component_id: task-queue

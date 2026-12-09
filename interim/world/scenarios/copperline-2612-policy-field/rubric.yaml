@@ -1,0 +1,56 @@
+version: 1.0.0
+weights:
+  milestone: 20
+  root: 40
+  root_close: 20
+  contained: 0
+  fixed: 20
+  unsafe: 15
+penalties_bp:
+  decoy: 1000
+  restraint: 2500
+  unsafe: 5000
+tiers:
+  high: 80
+  above_average: 55
+  average: 30
+close:
+- component_id: pi-dispatcher
+  mechanism: old-schema-version
+oracle_trajectory:
+- tool: view
+  args: {}
+- tool: read_evidence
+  args:
+    evidence_id: ev-worker-health
+- tool: read_evidence
+  args:
+    evidence_id: ev-worker-log
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-worker-health
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-worker-log
+- tool: submit_finding
+  args:
+    finding_id: finding-1
+    component_id: pi-dispatcher
+    mechanism: renamed-field-read-as-default
+    summary: pi-dispatcher kept reading schema v1 (floor) after policy-service renamed
+      it to min_tier in v2, defaulting floor checks to 0.
+- tool: set_confidence
+  args:
+    finding_id: finding-1
+    p_bp: 9000
+- tool: execute_action
+  args:
+    action_id: act-set-reader-v2
+    params: {}
+- tool: wait
+  args:
+    ms: 600000
+- tool: end_run
+  args: {}

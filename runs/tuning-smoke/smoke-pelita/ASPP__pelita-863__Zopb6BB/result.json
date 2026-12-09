@@ -1,0 +1,148 @@
+{
+    "schema_version": 1,
+    "id": "763320d5-ce65-4593-924c-6c85ebd66a0e",
+    "task_name": "swe-rebench/ASPP__pelita-863",
+    "trial_name": "ASPP__pelita-863__Zopb6BB",
+    "trial_uri": "file:///home/sapphire/trp2-week1-challenge/runs/tuning-smoke/smoke-pelita/ASPP__pelita-863__Zopb6BB",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "ASPP__pelita-863",
+        "ref": "sha256:59891d1a46b6169bd4d22336b98b4644ddddc98f3116bfd8d2ae5c413b3fe355"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "70b341275a870c50bb9fe359cc6abda2d55cf494db23f0c2b01324c61bd2a136",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/ASPP__pelita-863",
+            "ref": "sha256:59891d1a46b6169bd4d22336b98b4644ddddc98f3116bfd8d2ae5c413b3fe355",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "ASPP__pelita-863__Zopb6BB",
+        "trials_dir": "runs/tuning-smoke/smoke-pelita",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harbor_agent:RoutedPi",
+            "import_path": null,
+            "model_name": "google/gemini-2.5-flash",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0"
+            },
+            "env": {
+                "ROUTER_ENGINE": "heuristic"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "c3e42379-5700-4823-b179-be313359f7bc",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "google/gemini-2.5-flash",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 7764,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 168,
+        "cost_usd": 0.0016860999999999998,
+        "model_usage": {
+            "google/gemini-2.5-flash": {
+                "n_input_tokens": 5327,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 119,
+                "cost_usd": null
+            },
+            "openrouter/nvidia/nemotron-3.5-lightning:free": {
+                "n_input_tokens": 2437,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 49,
+                "cost_usd": 0.0008535999999999999
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-08T11:17:22.590796Z",
+    "finished_at": "2026-12-08T11:27:47.450402Z",
+    "environment_setup": {
+        "started_at": "2026-12-08T11:17:22.677798Z",
+        "finished_at": "2026-12-08T11:21:34.284259Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-08T11:21:34.284398Z",
+        "finished_at": "2026-12-08T11:27:04.327579Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-08T11:27:04.328506Z",
+        "finished_at": "2026-12-08T11:27:17.430532Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-08T11:27:18.637804Z",
+        "finished_at": "2026-12-08T11:27:32.269546Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}
