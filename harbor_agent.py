@@ -67,7 +67,7 @@ class RoutedPi(Pi):
         )
         merged_env.setdefault("HARBOR_TASK_ID", self.logs_dir.parent.name)
 
-        for key in ("GEMINI_API_KEY", "OPENROUTER_API_KEY", "ROUTER_ENGINE"):
+        for key in ("GEMINI_API_KEY", "NVIDIA_API_KEY", "OPENROUTER_API_KEY", "ROUTER_ENGINE"):
             if key not in merged_env and (val := os.environ.get(key)):
                 merged_env[key] = val
 

@@ -30,7 +30,7 @@ PYTHONPATH=. harbor run --dataset swe-rebench/swe-rebench-leaderboard --agent ha
 ```
 
 * **`A`:** `pi` pinned to `google/gemini-2.5-flash` (`default` effort)
-* **`B`:** `pi` pinned to `openrouter/nvidia/nemotron-3.5-lightning:free`
+* **`B`:** `pi` pinned to `nvidia/nvidia/nemotron-3.5-lightning-30b-a3b`
 * **`Best`:** `harbor_agent:RoutedPi` (`pi@1.8.0` + this plugin + `HeuristicEngine`)
 
 ## Repository Layout & Attribution

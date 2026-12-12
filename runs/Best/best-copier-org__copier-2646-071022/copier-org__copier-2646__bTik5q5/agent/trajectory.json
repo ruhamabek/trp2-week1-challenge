@@ -1,0 +1,301 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a26919-5b94-77c9-9dbf-55a2a1cf56b1",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "openrouter/nvidia/nemotron-3.5-lightning:free"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-12T07:13:21.616Z",
+      "source": "user",
+      "message": "/tmp/copier._vcs.clone... directories er not being deleted after failed update\n### Describe the problem\n\n/tmp/copier._vcs.clone... directories er not being deleted after failed update.\nWe run batch updates of almost 200 subprojects in CI piplines. If it fails a number of times the disk runs full.\nTo do the cleanup outside of copier requires locks because of parallel processes and unknown directory names.\n\n\n### Template\n\nAny template\n\n### To Reproduce\n\nrun `copier update` in a subproject, kill it before it finishes.\n\n\n\n### Logs\n\n```console\n\n```\n\n### Expected behavior\n\ntmp directories are always deleted (optionally left for investigation if an option is provided).\n\n### Screenshots/screencasts/logs\n\n_No response_\n\n### Operating system\n\nLinux\n\n### Operating system distribution and version\n\nFedora, CentOS, RHEL\n\n### Copier version\n\n9.14.3\n\n### Python version\n\n3.12.x,  3.13.11\n\n### Installation method\n\npip+pypi\n\n### Additional context\n\nuv installed also fails",
+      "extra": {
+        "pi_event_id": "3c5b0364",
+        "pi_parent_id": "d91a439f"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-12T07:13:23.636Z",
+      "source": "agent",
+      "model_name": "google/gemini-2.5-flash",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_4271103148142242372",
+          "function_name": "bash",
+          "arguments": {
+            "command": "git status"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_4271103148142242372",
+            "content": "Not currently on any branch.\nnothing to commit, working tree clean",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 1764,
+        "completion_tokens": 154,
+        "cached_tokens": 0,
+        "cost_usd": 0.0009142,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 139,
+          "pi_total_tokens": 1918
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "20a52929",
+        "pi_parent_id": "3c5b0364",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "EvQca8_EKbvnvdIPv6rSUA",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-12T07:13:24.997Z",
+      "source": "agent",
+      "model_name": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f4356c35",
+        "pi_parent_id": "2977fe57",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-12T07:13:27.243Z",
+      "source": "agent",
+      "model_name": "google/gemini-2.5-flash",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5dc0f67a",
+        "pi_parent_id": "f0458b2c",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-12T07:13:32.678Z",
+      "source": "agent",
+      "model_name": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_3020750445924387734",
+          "function_name": "bash",
+          "arguments": {
+            "command": "git grep -i \"clone\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_3020750445924387734",
+            "content": "CHANGELOG.md:- **vcs**: prevent local clone from being stuck by gpg prompts (#1360)\nCHANGELOG.md:- **recopy**: never clone old template (even less if it's just for cleanup)\nCHANGELOG.md:- warn users against using shallow clones as template source\nCHANGELOG.md:- delete temporary clones after execution automatically (#802)\nCHANGELOG.md:- Copier now uses `git clone --filter=blob:none` when cloning, to be faster.\nCONTRIBUTING.md:1. Clone your fork locally:\nCONTRIBUTING.md:    git clone git@github.com:my-user/copier.git\ncopier/_main.py:        It points to the cloned template local abspath + the rendered subdir, if any.\ncopier/_template.py:from ._vcs import clone, get_git, get_latest_tag, get_repo\ncopier/_template.py:        if temp_clone := self._temp_clone():\ncopier/_template.py:                    temp_clone,\ncopier/_template.py:                    temp_clone,\ncopier/_template.py:    def _temp_clone(self) -> Path | None:\ncopier/_template.py:        \"\"\"Get the path to the temporary clone of the template.\ncopier/_template.py:        If the template hasn't yet been cloned, or if it was a local template,\ncopier/_template.py:        then there's no temporary clone and this will return `None`.\ncopier/_template.py:        if (clone_path := self.local_abspath) != original_path:\ncopier/_template.py:            return clone_path\ncopier/_template.py:        This may clone it if `url` points to a VCS-tracked template.\ncopier/_template.py:                clone(\ncopier/_vcs.py:from .errors import DirtyLocalWarning, ShallowCloneWarning\ncopier/_vcs.py:def clone(url: str, ref: str = \"HEAD\") -> str:\ncopier/_vcs.py:    \"\"\"Clone repo into some temporary destination.\ncopier/_vcs.py:    location = mkdtemp(prefix=f\"{__name__}.clone.\")\ncopier/_vcs.py:    _clone = git[\"clone\", \"--no-checkout\", url, location]\ncopier/_vcs.py:    # Faster clones if possible\ncopier/_vcs.py:                f\"The repository '{url}' is a shallow clone, this might lead to unexpected \"\ncopier/_vcs.py:                ShallowCloneWarning,\ncopier/_vcs.py:            _clone = _clone[\"--filter=blob:none\"]\ncopier/_vcs.py:    _clone()\ncopier/errors.py:    \"ShallowCloneWarning\",\ncopier/errors.py:class ShallowCloneWarning(UserWarning, CopierWarning):\ncopier/errors.py:    \"\"\"The template repository is a shallow clone.\"\"\"\ndocs/configuring.md:      # cloned, so it can be helpful to run migration scripts stored there.\ndocs/creating.md:| `src_path`         | `PurePath`                                                    | The absolute path to the (cloned/downloaded) template on disk.                                                                                                                                                                                      |\ndocs/faq.md:If the repository containing the template is a shallow clone, the git process called by\ndocs/faq.md:Copier might consume unusually high resources. To avoid that, use a fully-cloned\ndocs/faq.md:To avoid that, the simplest fix is to clone using SSH with cryptographic key\ndocs/generating.md:a URL or a local clone of a Git repository.\ndocs/generating.md:If you use a local clone of a template repository that has had any uncommitted\ndocs/updating.md:        template_repo --> |git clone| template_current\ndocs/updating.md:        template_repo --> |git clone| template_latest\ntests/test_symlinks.py:                # symlink file in the template's local clone location. To construct\ntests/test_symlinks.py:                # clones the template.\ntests/test_symlinks.py:                os.path.relpath(other, start=Path(gettempdir(), \"template-clone\")),\ntests/test_updatediff.py:    # A new subproject appears, which is a shallow clone of the 1st one.\ntests/test_updatediff.py:    # Using file:// prefix to allow local shallow clones.\ntests/test_updatediff.py:    git(\"clone\", \"--depth=1\", f\"file://{dst1}\", dst2)\ntests/test_updatediff.py:        # be able to clone a local submodule.\ntests/test_updatediff.py:    # Linux-authored commit appears to a Windows clone.\ntests/test_vcs.py:    clone,\ntests/test_vcs.py:from copier.errors import DirtyLocalWarning, ShallowCloneWarning\ntests/test_vcs.py:def test_clone() -> None:\ntests/test_vcs.py:    tmp = clone(\"https://github.com/copier-org/copier.git\")\ntests/test_vcs.py:def test_local_clone() -> None:\ntests/test_vcs.py:    tmp = clone(\"https://github.com/copier-org/copier.git\")\ntests/test_vcs.py:    local_tmp = clone(tmp)\ntests/test_vcs.py:def test_local_dirty_clone(\ntests/test_vcs.py:        local_tmp = clone(str(src))\ntests/test_vcs.py:def test_shallow_clone(tmp_path: Path, recwarn: pytest.WarningsRecorder) -> None:\ntests/test_vcs.py:    # is not checked in `clone()`.\ntests/test_vcs.py:    git(\"clone\", \"--depth=2\", \"https://github.com/copier-org/autopretty.git\", src_path)\ntests/test_vcs.py:        with pytest.warns(ShallowCloneWarning):\ntests/test_vcs.py:            local_tmp = clone(str(src_path))\ntests/test_vcs.py:        local_tmp = clone(str(src_path))\ntests/test_vcs.py:def test_removes_temporary_clone(tmp_path: Path) -> None:\ntests/test_vcs.py:        temp_clone = worker.template.local_abspath\ntests/test_vcs.py:    assert not temp_clone.exists()\ntests/test_vcs.py:def test_dont_remove_local_clone(tmp_path: Path) -> None:\ntests/test_vcs.py:    git(\"clone\", \"https://github.com/copier-org/autopretty.git\", src_path)\ntests/test_vcs.py:    # first, get a local repository clone\ntests/test_vcs.py:    git(\"clone\", \"https://github.com/copier-org/autopretty.git\", src_path)\ntests/test_vcs.py:    # then prepare the user path to this clone (starting with ~)",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 1944,
+        "completion_tokens": 36,
+        "cached_tokens": 0,
+        "cost_usd": 0.0006732,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 16,
+          "pi_total_tokens": 1980
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "9f781d15",
+        "pi_parent_id": "fbe14631",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "HPQca-2cBZbm28oPy9K5yQU",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-12T07:13:33.105Z",
+      "source": "agent",
+      "model_name": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "d2215ef7",
+        "pi_parent_id": "adea993e",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-12T07:13:35.348Z",
+      "source": "agent",
+      "model_name": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "7ef43410",
+        "pi_parent_id": "9023aee7",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-12T07:13:39.677Z",
+      "source": "agent",
+      "model_name": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3d1015b4",
+        "pi_parent_id": "a35c87c8",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-12T07:13:47.966Z",
+      "source": "agent",
+      "model_name": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "ca267f25",
+        "pi_parent_id": "fba6a20f",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 3708,
+    "total_completion_tokens": 190,
+    "total_cached_tokens": 0,
+    "total_cost_usd": 0.0015874,
+    "total_steps": 9,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 155,
+      "pi_total_tokens": 3898
+    }
+  }
+}

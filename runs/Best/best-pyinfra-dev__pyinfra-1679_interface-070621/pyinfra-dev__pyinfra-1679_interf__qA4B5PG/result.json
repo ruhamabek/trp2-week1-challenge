@@ -1,0 +1,150 @@
+{
+    "schema_version": 1,
+    "id": "122bd8f8-cc76-4cb3-bd10-cff7a04fefef",
+    "task_name": "swe-rebench/pyinfra-dev__pyinfra-1679_interface",
+    "trial_name": "pyinfra-dev__pyinfra-1679_interf__qA4B5PG",
+    "trial_uri": "file:///home/sapphire/trp2-week1-challenge/runs/Best/best-pyinfra-dev__pyinfra-1679_interface-070621/pyinfra-dev__pyinfra-1679_interf__qA4B5PG",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "pyinfra-dev__pyinfra-1679_interface",
+        "ref": "sha256:dca297528ebd09ef6ba00a5215a28dcc3d4721c93406a7d558ac5e58deefbe98"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "2a4a48d37133860ecbd3d6c907d526b0f308b73a72bfee561407ba170ecf6241",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/pyinfra-dev__pyinfra-1679_interface",
+            "ref": "sha256:dca297528ebd09ef6ba00a5215a28dcc3d4721c93406a7d558ac5e58deefbe98",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "pyinfra-dev__pyinfra-1679_interf__qA4B5PG",
+        "trials_dir": "runs/Best/best-pyinfra-dev__pyinfra-1679_interface-070621",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harbor_agent:RoutedPi",
+            "import_path": null,
+            "model_name": "google/gemini-2.5-flash",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0"
+            },
+            "env": {
+                "ROUTER_ENGINE": "heuristic",
+                "GEMINI_API_KEY": "${GEMINI_API_KEY}",
+                "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "04870219-8d8d-4c6e-8945-87d94353c200",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "google/gemini-2.5-flash",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 5071,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 297,
+        "cost_usd": 0.0022638,
+        "model_usage": {
+            "google/gemini-2.5-flash": {
+                "n_input_tokens": 2397,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 251,
+                "cost_usd": 0.0013465999999999999
+            },
+            "openrouter/nvidia/nemotron-3.5-lightning:free": {
+                "n_input_tokens": 2674,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 46,
+                "cost_usd": 0.0009172
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-12T07:06:33.883561Z",
+    "finished_at": "2026-12-12T07:10:19.983945Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T07:06:33.956646Z",
+        "finished_at": "2026-12-12T07:06:43.532604Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T07:06:43.532790Z",
+        "finished_at": "2026-12-12T07:09:23.816520Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T07:09:23.822629Z",
+        "finished_at": "2026-12-12T07:09:57.546077Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T07:09:58.722895Z",
+        "finished_at": "2026-12-12T07:10:06.328880Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

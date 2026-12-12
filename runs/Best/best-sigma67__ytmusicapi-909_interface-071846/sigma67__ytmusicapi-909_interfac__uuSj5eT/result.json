@@ -1,0 +1,150 @@
+{
+    "schema_version": 1,
+    "id": "aa730d32-211a-4a70-b9f0-2f2a9744f6aa",
+    "task_name": "swe-rebench/sigma67__ytmusicapi-909_interface",
+    "trial_name": "sigma67__ytmusicapi-909_interfac__uuSj5eT",
+    "trial_uri": "file:///home/sapphire/trp2-week1-challenge/runs/Best/best-sigma67__ytmusicapi-909_interface-071846/sigma67__ytmusicapi-909_interfac__uuSj5eT",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "sigma67__ytmusicapi-909_interface",
+        "ref": "sha256:0ae897d34831274cdc8d8d25139898c0ef06074dc5c72982fac63b3123af9988"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "30375d64af3679e013b1a8aa5e2862d695bb9db11168fa223ba85e745ee5c5ae",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/sigma67__ytmusicapi-909_interface",
+            "ref": "sha256:0ae897d34831274cdc8d8d25139898c0ef06074dc5c72982fac63b3123af9988",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "sigma67__ytmusicapi-909_interfac__uuSj5eT",
+        "trials_dir": "runs/Best/best-sigma67__ytmusicapi-909_interface-071846",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harbor_agent:RoutedPi",
+            "import_path": null,
+            "model_name": "google/gemini-2.5-flash",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0"
+            },
+            "env": {
+                "ROUTER_ENGINE": "heuristic",
+                "GEMINI_API_KEY": "${GEMINI_API_KEY}",
+                "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "79edbdd0-8c11-4487-9879-d6498cfd06da",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "google/gemini-2.5-flash",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 4424,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 116,
+        "cost_usd": 0.0016172,
+        "model_usage": {
+            "google/gemini-2.5-flash": {
+                "n_input_tokens": 2163,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 72,
+                "cost_usd": 0.0008289
+            },
+            "openrouter/nvidia/nemotron-3.5-lightning:free": {
+                "n_input_tokens": 2261,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 44,
+                "cost_usd": 0.0007882999999999999
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-12T07:18:57.771447Z",
+    "finished_at": "2026-12-12T07:22:16.604428Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T07:18:57.847906Z",
+        "finished_at": "2026-12-12T07:19:08.091744Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T07:19:08.091873Z",
+        "finished_at": "2026-12-12T07:21:21.012478Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T07:21:21.013103Z",
+        "finished_at": "2026-12-12T07:21:54.585326Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T07:21:55.753500Z",
+        "finished_at": "2026-12-12T07:22:02.348232Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

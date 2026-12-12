@@ -46,7 +46,7 @@ case "${CONFIG}" in
     ;;
   B)
     AGENT_SPEC="pi"
-    MODEL_NAME="openrouter/nvidia/nemotron-3.5-lightning:free"
+    MODEL_NAME="nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"
     EXTRA_ARGS=()
     ;;
   Best)
@@ -63,6 +63,9 @@ esac
 if [[ -n "${GEMINI_API_KEY:-}" ]]; then
   EXTRA_ARGS+=(--ae "GEMINI_API_KEY=${GEMINI_API_KEY}")
 fi
+if [[ -n "${NVIDIA_API_KEY:-}" ]]; then
+  EXTRA_ARGS+=(--ae "NVIDIA_API_KEY=${NVIDIA_API_KEY}")
+fi
 if [[ -n "${OPENROUTER_API_KEY:-}" ]]; then
   EXTRA_ARGS+=(--ae "OPENROUTER_API_KEY=${OPENROUTER_API_KEY}")
 fi
@@ -74,6 +77,7 @@ exec harbor run \
   --agent "${AGENT_SPEC}" \
   --ak version=1.8.0 \
   --model "${MODEL_NAME}" \
+  --n-concurrent 1 \
   --jobs-dir "${REPO_ROOT}/runs/${CONFIG}" \
   --job-name "${CONFIG,,}-$(date -u +%Y%m%dT%H%M%SZ)" \
   "${EXTRA_ARGS[@]}" \

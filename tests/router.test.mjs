@@ -273,9 +273,9 @@ test("plugin lifecycle: turn routing, effort escalation, failover, compaction, s
   );
   assert.equal(subtaskCalls.length, 2);
   assert.equal(subtaskCalls[1].model.tier, "economy");
-  assert.match(subResultEconomy.content[0].text, /nvidia\/nemotron-3\.5-lightning:free/);
+  assert.match(subResultEconomy.content[0].text, /nvidia\/nemotron-3\.5-lightning-30b-a3b/);
 
-  // Provider 503 retry failover -> switches to openrouter on retry
+  // Provider 503 retry failover -> switches to economy provider (nvidia) on retry
   await mock.emit("before_provider_request");
   // Simulate 0-token failed turn, then retry triggers before_provider_request while awaitingProviderResponse=true
   await mock.emit("turn_end", { message: { usage: { input: 0, cacheRead: 0, output: 0 } } });
@@ -346,11 +346,11 @@ test("thought-signature guard blocks switching back to Google after unsigned non
       rationale: "escalate",
     },
   });
-  assert.equal(blocked.finalSpec.provider, "openrouter");
+  assert.equal(blocked.finalSpec.provider, economySpec.provider);
   assert.equal(blocked.targetEffort, "high");
   assert.equal(blocked.policyRuleFired, "NO_SWITCH_THOUGHT_SIG_GUARD");
 
-  // Plugin integration: failover to OpenRouter -> unsigned toolCall -> 2 bash failures must NOT call setModel back to google
+  // Plugin integration: failover to Economy -> unsigned toolCall -> 2 bash failures must NOT call setModel back to google
   const tmpTraces = fs.mkdtempSync(path.join(os.tmpdir(), "routed-thought-sig-"));
   const mock = createMockPi();
   const plugin = createRoutedHarnessPlugin({ policy, tracesDir: tmpTraces });
@@ -358,17 +358,17 @@ test("thought-signature guard blocks switching back to Google after unsigned non
 
   await mock.emit("before_agent_start", { prompt: "Fix failing test" });
   await mock.emit("before_provider_request");
-  // Trigger 503 failover to OpenRouter
+  // Trigger 503 failover to Economy provider
   await mock.emit("turn_end", { message: { usage: { input: 0, cacheRead: 0, output: 0 }, stopReason: "error" } });
   await mock.emit("before_provider_request");
   const modelCountAfterFailover = mock.setModelCalls.length;
   assert.equal(mock.setModelCalls[modelCountAfterFailover - 1], `${economySpec.provider}/${economySpec.id}`);
 
-  // OpenRouter executes an unsigned toolCall
+  // Economy provider executes an unsigned toolCall
   await mock.emit("tool_execution_end", { toolName: "bash", isError: true, args: { command: "pytest" } });
   await mock.emit("turn_end", {
     message: {
-      provider: "openrouter",
+      provider: economySpec.provider,
       content: [{ type: "toolCall", name: "bash", arguments: { command: "pytest" } }],
       usage: { input: 3200, cacheRead: 0, output: 90 },
       stopReason: "toolUse",
@@ -380,7 +380,7 @@ test("thought-signature guard blocks switching back to Google after unsigned non
   await mock.emit("tool_execution_end", { toolName: "bash", isError: true, args: { command: "cat auth/config.ts" } });
   await mock.emit("turn_end", {
     message: {
-      provider: "openrouter",
+      provider: economySpec.provider,
       usage: { input: 3800, cacheRead: 0, output: 110 },
       stopReason: "toolUse",
     },

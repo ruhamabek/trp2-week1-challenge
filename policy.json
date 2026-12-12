@@ -17,8 +17,8 @@
       "cacheTtlSeconds": 300
     },
     {
-      "provider": "openrouter",
-      "id": "nvidia/nemotron-3.5-lightning:free",
+      "provider": "nvidia",
+      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
       "tier": "economy",
       "inputPerMTok": 0.05,
       "cachedReadPerMTok": 0.01,

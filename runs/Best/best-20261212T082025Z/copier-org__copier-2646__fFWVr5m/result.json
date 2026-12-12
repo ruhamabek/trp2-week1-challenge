@@ -1,0 +1,151 @@
+{
+    "schema_version": 1,
+    "id": "31e5d4bb-263f-4b65-9916-7d4d7d03d9e9",
+    "task_name": "swe-rebench/copier-org__copier-2646",
+    "trial_name": "copier-org__copier-2646__fFWVr5m",
+    "trial_uri": "file:///home/sapphire/trp2-week1-challenge/runs/Best/best-20261212T082025Z/copier-org__copier-2646__fFWVr5m",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "copier-org__copier-2646",
+        "ref": "sha256:dd5a7d3a1c330c52a906bc1e7567bf0e3853dd35dc8b2b4069f33381155af2b5"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "4bee14f80da5327e02eb8c2d20117510127b29725a52c2972518605e9b3b0cdb",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/copier-org__copier-2646",
+            "ref": "sha256:dd5a7d3a1c330c52a906bc1e7567bf0e3853dd35dc8b2b4069f33381155af2b5",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "copier-org__copier-2646__fFWVr5m",
+        "trials_dir": "/home/sapphire/trp2-week1-challenge/runs/Best/best-20261212T082025Z",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harbor_agent:RoutedPi",
+            "import_path": null,
+            "model_name": "google/gemini-2.5-flash",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0"
+            },
+            "env": {
+                "ROUTER_ENGINE": "heuristic",
+                "GEMINI_API_KEY": "${GEMINI_API_KEY}",
+                "NVIDIA_API_KEY": "${NVIDIA_API_KEY}",
+                "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "09dc0f95-2345-4b36-b273-5ed90bcaff0f",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "google/gemini-2.5-flash",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 7197579,
+        "n_cache_tokens": 6978048,
+        "n_output_tokens": 35695,
+        "cost_usd": 0.0009341999999999999,
+        "model_usage": {
+            "google/gemini-2.5-flash": {
+                "n_input_tokens": 1764,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 162,
+                "cost_usd": 0.0009341999999999999
+            },
+            "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": {
+                "n_input_tokens": 7195815,
+                "n_cache_tokens": 6978048,
+                "n_output_tokens": 35533,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-12T08:20:30.319807Z",
+    "finished_at": "2026-12-12T08:43:09.083020Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T08:20:30.339572Z",
+        "finished_at": "2026-12-12T08:20:46.380683Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T08:20:46.380779Z",
+        "finished_at": "2026-12-12T08:22:34.601764Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T08:22:34.602168Z",
+        "finished_at": "2026-12-12T08:42:06.930234Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T08:42:07.707895Z",
+        "finished_at": "2026-12-12T08:42:55.712807Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

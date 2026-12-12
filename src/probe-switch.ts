@@ -13,8 +13,8 @@ export default function (pi: ExtensionAPI) {
       const models = ctx.modelRegistry?.getAll?.() ?? [];
       const alt = models.find(
         (m: any) =>
-          m.provider === "openrouter" &&
-          m.id === "google/gemma-4-26b-a4b-it:free"
+          m.provider === "nvidia" &&
+          m.id === "nvidia/nemotron-3.5-lightning-30b-a3b"
       );
       if (alt) {
         console.error(`[PROBE] calling pi.setModel -> ${alt.provider}/${alt.id}`);
